@@ -1,0 +1,43 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Invitation</title>
+    <style>
+        body {font-family: Arial, sans-serif; margin: 40px;}
+        hr {margin: 40px 0; border: none; border-top: 1px solid #ccc;}
+    </style>
+</head>
+<body>
+
+#if(!$person.gender)
+    <h2>To</h2>
+    <p>
+        $person.firstName $person.name<br/>
+        $person.address.street<br/>
+        $person.address.town
+    </p>
+    <p>Dear $person.firstName,</p>
+#elseif($person.gender.toString() == "FEMALE")
+    <h2>To</h2>
+    <p>
+        Ms $person.name<br/>
+        $person.address.street<br/>
+        $person.address.town
+    </p>
+    <p>Dear Ms $person.name,</p>
+#else
+    <h2>To</h2>
+    <p>
+        Mr $person.name<br/>
+        $person.address.street<br/>
+        $person.address.town
+    </p>
+    <p>Dear Mr $person.name,</p>
+#end
+
+<p>I would like to invite you to a party this Saturday, 8PM at my place.</p>
+
+<p>Cheers,<br/>me</p>
+
+</body>
+</html>
